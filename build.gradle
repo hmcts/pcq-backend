@@ -250,7 +250,7 @@ def versions = [
   flywaydb            : '13.13.0',
   jjwt                : '0.13.0',
   springBoot          : springBoot.class.package.implementationVersion,
-  restAssured         : '6.0.1',
+  restAssured         : '7.0.0',
   serenity            : '5.4.2',
   lombok              : '1.18.48',
   gradlePitest        : '1.15.0',
