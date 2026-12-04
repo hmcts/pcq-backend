@@ -3,12 +3,11 @@ package uk.gov.hmcts.reform.pcqbackend.util;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 import tools.jackson.databind.ObjectMapper;
 import uk.gov.hmcts.reform.pcq.commons.model.PcqAnswerRequest;
@@ -29,7 +28,7 @@ public class PcqBackEndClient {
 
     private final int prdApiPort;
     private final ObjectMapper objectMapper = new ObjectMapper();
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestClient restClient = RestClient.create();
     private final String baseUrl;
 
     public PcqBackEndClient(int prdApiPort) {
@@ -72,10 +71,10 @@ public class PcqBackEndClient {
         ResponseEntity<Map> responseEntity;
 
         try {
-            responseEntity = restTemplate.postForEntity(
-                uriPath,
-                request,
-                Map.class);
+            responseEntity = restClient.post().uri(uriPath)
+                .headers(httpHeaders -> httpHeaders.addAll(request.getHeaders()))
+                .body(requestBody).retrieve()
+                .toEntity(Map.class);
 
         } catch (RestClientResponseException ex) {
             Map<String, Object> statusAndBody = new ConcurrentHashMap<>(2);
@@ -95,10 +94,10 @@ public class PcqBackEndClient {
 
         try {
 
-            responseEntity = restTemplate.postForEntity(
-                uriPath,
-                request,
-                Map.class);
+            responseEntity = restClient.post().uri(uriPath)
+                .headers(httpHeaders -> httpHeaders.addAll(request.getHeaders()))
+                .body(requestBody).retrieve()
+                .toEntity(Map.class);
 
         } catch (RestClientResponseException ex) {
             Map<String, Object> statusAndBody = new ConcurrentHashMap<>(2);
@@ -120,10 +119,10 @@ public class PcqBackEndClient {
             .queryParam("caseId", params[0]);
         try {
 
-            responseEntity = restTemplate.exchange(uriBuilder.toUriString(),
-                                                     HttpMethod.PUT,
-                                                     request,
-                                                     Map.class);
+            responseEntity = restClient.put().uri(uriBuilder.toUriString(),params)
+                .headers(httpHeaders -> httpHeaders.addAll(request.getHeaders()))
+                .retrieve()
+                .toEntity(Map.class);
 
         } catch (RestClientResponseException ex) {
             Map<String, Object> statusAndBody = new ConcurrentHashMap<>(2);
@@ -142,12 +141,10 @@ public class PcqBackEndClient {
 
         try {
             HttpEntity<?> request = new HttpEntity<>(getCoRelationTokenHeaders());
-            responseEntity = restTemplate
-                .exchange("http://localhost:" + prdApiPort + uriPath,
-                          HttpMethod.GET,
-                          request,
-                          Map.class,
-                          params);
+            responseEntity = restClient.get().uri("http://localhost:" + prdApiPort + uriPath,params)
+                .headers(httpHeaders -> httpHeaders.addAll(request.getHeaders()))
+                .retrieve()
+                .toEntity(Map.class);
         } catch (HttpStatusCodeException ex) {
             Map<String, Object> statusAndBody = new ConcurrentHashMap<>(2);
             statusAndBody.put("http_status", String.valueOf(ex.getStatusCode()));
@@ -165,12 +162,11 @@ public class PcqBackEndClient {
 
         try {
             HttpEntity<?> request = new HttpEntity<>(getServiceAuthorisationHeader());
-            responseEntity = restTemplate
-                .exchange("http://localhost:" + prdApiPort + uriPath,
-                          HttpMethod.GET,
-                          request,
-                          Map.class,
-                          params);
+            responseEntity = restClient
+                .get().uri("http://localhost:" + prdApiPort + uriPath,params)
+                .headers(httpHeaders -> httpHeaders.addAll(request.getHeaders()))
+                .retrieve()
+                .toEntity(Map.class);
         } catch (HttpStatusCodeException ex) {
             Map<String, Object> statusAndBody = new ConcurrentHashMap<>(2);
             statusAndBody.put("http_status", String.valueOf(ex.getStatusCode()));
@@ -187,12 +183,11 @@ public class PcqBackEndClient {
 
         try {
             HttpEntity<?> request = new HttpEntity<>(getCoRelationAndServiceAuthorisationHeaders());
-            responseEntity = restTemplate
-                .exchange("http://localhost:" + prdApiPort + uriPath,
-                          HttpMethod.GET,
-                          request,
-                          PcqRecordWithoutCaseResponse.class,
-                          params);
+            responseEntity = restClient
+                .get().uri("http://localhost:" + prdApiPort + uriPath,params)
+                .headers(httpHeaders -> httpHeaders.addAll(request.getHeaders()))
+                .retrieve()
+                .toEntity(PcqRecordWithoutCaseResponse.class);
         } catch (HttpStatusCodeException ex) {
             Map<String, Object> statusAndBody = new ConcurrentHashMap<>(2);
             statusAndBody.put("http_status", String.valueOf(ex.getStatusCode()));
@@ -275,12 +270,11 @@ public class PcqBackEndClient {
 
         try {
             HttpEntity<?> request = new HttpEntity<>(getCoRelationTokenHeaders());
-            responseEntity = restTemplate
-                .exchange("http://localhost:" + prdApiPort + uriPath,
-                          HttpMethod.DELETE,
-                          request,
-                          Map.class,
-                          params);
+            responseEntity = restClient.delete()
+                .uri("http://localhost:" + prdApiPort + uriPath,params)
+                .headers(httpHeaders -> httpHeaders.addAll(request.getHeaders()))
+                .retrieve()
+                .toEntity(Map.class);
         } catch (HttpStatusCodeException ex) {
             Map<String, Object> statusAndBody = new ConcurrentHashMap<>(2);
             statusAndBody.put("http_status", String.valueOf(ex.getStatusCode()));
