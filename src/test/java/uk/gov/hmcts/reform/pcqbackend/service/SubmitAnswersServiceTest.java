@@ -361,6 +361,7 @@ class SubmitAnswersServiceTest {
         when(environment.getProperty(SCHEMA_FILE_PROPERTY)).thenReturn(SCHEMA_FILE);
         when(environment.getProperty(API_VERSION_PROPERTY)).thenReturn("1");
         when(environment.getProperty(CREATED_MESSAGE_PROPERTY)).thenReturn("Successfully updated second time");
+        when(environment.getProperty("api-error-messages.accepted")).thenReturn("Accepted");
         String pcqId = TEST_PCQ_ID;
 
         ProtectedCharacteristics targetObject = new ProtectedCharacteristics();
@@ -368,7 +369,7 @@ class SubmitAnswersServiceTest {
         Optional<ProtectedCharacteristics> protectedCharacteristicsOptional = Optional.of(targetObject);
         int resultCount = 1;
         int dobProvided = 1;
-        Date testDob = new Date(PcqUtils.getTimeFromString(TEST_DOB).getTime());
+        Date testDob = PcqUtils.getDateFromString(TEST_DOB);
         Timestamp testTimeStamp = PcqUtils.getTimeFromString(TEST_TIME_STAMP);
 
         when(protectedCharacteristicsRepository.findByPcqId(pcqId,null))
@@ -565,7 +566,7 @@ class SubmitAnswersServiceTest {
         Optional<ProtectedCharacteristics> protectedCharacteristicsOptional = Optional.of(targetObject);
         int resultCount = 1;
         int dobProvided = 1;
-        Date testDob = new Date(PcqUtils.getTimeFromString(TEST_DOB).getTime());
+        Date testDob = PcqUtils.getDateFromString(TEST_DOB);
         Timestamp testTimeStamp = PcqUtils.getTimeFromString(TEST_TIME_STAMP);
 
         when(protectedCharacteristicsRepository.findByPcqId(pcqId,null))
