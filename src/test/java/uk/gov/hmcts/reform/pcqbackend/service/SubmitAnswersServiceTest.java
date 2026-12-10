@@ -18,8 +18,8 @@ import uk.gov.hmcts.reform.pcqbackend.domain.ProtectedCharacteristics;
 import uk.gov.hmcts.reform.pcqbackend.repository.ProtectedCharacteristicsRepository;
 
 import java.io.IOException;
-import java.sql.Date;
-import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -36,8 +36,7 @@ import static uk.gov.hmcts.reform.pcq.commons.tests.utils.TestUtils.jsonObjectFr
 import static uk.gov.hmcts.reform.pcq.commons.tests.utils.TestUtils.jsonStringFromFile;
 
 @SuppressWarnings({
-    "PMD.TooManyMethods",
-    "PMD.ReplaceJavaUtilDate"
+    "PMD.TooManyMethods"
 })
 class SubmitAnswersServiceTest {
 
@@ -318,7 +317,7 @@ class SubmitAnswersServiceTest {
         ProtectedCharacteristics targetObject = new ProtectedCharacteristics();
         targetObject.setPcqId(pcqId);
         Optional<ProtectedCharacteristics> protectedCharacteristicsOptional = Optional.of(targetObject);
-        Timestamp testTimeStamp = PcqUtils.getTimeFromString(TEST_TIME_STAMP);
+        LocalDateTime testTimeStamp = PcqUtils.getLocalDateTimeFromString(TEST_TIME_STAMP);
         int resultCount = 1;
         when(protectedCharacteristicsRepository.findByPcqId(pcqId,null))
             .thenReturn(protectedCharacteristicsOptional);
@@ -369,8 +368,8 @@ class SubmitAnswersServiceTest {
         Optional<ProtectedCharacteristics> protectedCharacteristicsOptional = Optional.of(targetObject);
         int resultCount = 1;
         int dobProvided = 1;
-        Date testDob = PcqUtils.getDateFromString(TEST_DOB);
-        Timestamp testTimeStamp = PcqUtils.getTimeFromString(TEST_TIME_STAMP);
+        LocalDate testDob = PcqUtils.getLocalDateFromString(TEST_DOB);
+        LocalDateTime testTimeStamp = PcqUtils.getLocalDateTimeFromString(TEST_TIME_STAMP);
 
         when(protectedCharacteristicsRepository.findByPcqId(pcqId,null))
             .thenReturn(protectedCharacteristicsOptional);
@@ -417,8 +416,8 @@ class SubmitAnswersServiceTest {
         Optional<ProtectedCharacteristics> protectedCharacteristicsOptional = Optional.of(targetObject);
         int resultCount = 0;
         int dobProvided = 1;
-        Date testDob = new Date(PcqUtils.getTimeFromString(TEST_DOB).getTime());
-        Timestamp testTimeStamp = PcqUtils.getTimeFromString(TEST_TIME_STAMP);
+        LocalDate testDob = PcqUtils.getLocalDateFromString(TEST_DOB);
+        LocalDateTime testTimeStamp = PcqUtils.getLocalDateTimeFromString(TEST_TIME_STAMP);
 
         when(protectedCharacteristicsRepository.findByPcqId(pcqId,null))
             .thenReturn(protectedCharacteristicsOptional);
@@ -566,8 +565,8 @@ class SubmitAnswersServiceTest {
         Optional<ProtectedCharacteristics> protectedCharacteristicsOptional = Optional.of(targetObject);
         int resultCount = 1;
         int dobProvided = 1;
-        Date testDob = PcqUtils.getDateFromString(TEST_DOB);
-        Timestamp testTimeStamp = PcqUtils.getTimeFromString(TEST_TIME_STAMP);
+        LocalDate testDob = PcqUtils.getLocalDateFromString(TEST_DOB);
+        LocalDateTime testTimeStamp = PcqUtils.getLocalDateTimeFromString(TEST_TIME_STAMP);
 
         when(protectedCharacteristicsRepository.findByPcqId(pcqId,null))
             .thenReturn(protectedCharacteristicsOptional);
@@ -633,8 +632,8 @@ class SubmitAnswersServiceTest {
         Optional<ProtectedCharacteristics> protectedCharacteristicsOptional = Optional.of(targetObject);
         int resultCount = 0;
         int dobProvided = 1;
-        Date testDob = new Date(PcqUtils.getTimeFromString(TEST_DOB).getTime());
-        Timestamp testTimeStamp = PcqUtils.getTimeFromString(TEST_TIME_STAMP);
+        LocalDate testDob = PcqUtils.getLocalDateFromString(TEST_DOB);
+        LocalDateTime testTimeStamp = PcqUtils.getLocalDateTimeFromString(TEST_TIME_STAMP);
 
         when(protectedCharacteristicsRepository.findByPcqId(pcqId, null))
             .thenReturn(protectedCharacteristicsOptional);

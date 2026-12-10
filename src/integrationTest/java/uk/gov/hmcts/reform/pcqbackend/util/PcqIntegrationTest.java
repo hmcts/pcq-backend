@@ -83,7 +83,7 @@ public abstract class PcqIntegrationTest extends SpringBootIntegrationTest {
                      "DobProvided not matching");
         if (protectedCharacteristics.getDateOfBirth() != null) {
             assertEquals(
-                PcqUtils.convertDateToString(protectedCharacteristics.getDateOfBirth()),
+                PcqUtils.convertLocalDateToString(protectedCharacteristics.getDateOfBirth()),
                 pcqAnswers.getDob(),
                 "Dob not matching"
             );

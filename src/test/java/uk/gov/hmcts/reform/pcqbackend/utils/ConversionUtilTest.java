@@ -5,15 +5,14 @@ import uk.gov.hmcts.reform.pcq.commons.model.PcqAnswerRequest;
 import uk.gov.hmcts.reform.pcqbackend.domain.ProtectedCharacteristics;
 import uk.gov.hmcts.reform.pcqbackend.util.ConversionUtil;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils.getTimeFromString;
+import static uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils.getLocalDateTimeFromString;
 
 class ConversionUtilTest {
 
     @Test
-    @SuppressWarnings("PMD.ReplaceJavaUtilDate")
     void convertJsonToDomainCopiesLastUpdatedTimestampFromCompletedDate() {
         PcqAnswerRequest answerRequest = new PcqAnswerRequest("123");
         answerRequest.setActor("actor");
@@ -28,7 +27,7 @@ class ConversionUtilTest {
         answerRequest.setOptOut("Y");
 
         ProtectedCharacteristics pcq = ConversionUtil.convertJsonToDomain(answerRequest);
-        Timestamp expectedTimestamp = getTimeFromString(timestampAsString);
+        LocalDateTime expectedTimestamp = getLocalDateTimeFromString(timestampAsString);
         assertThat(pcq.getLastUpdatedTimestamp()).isEqualTo(expectedTimestamp);
     }
 }

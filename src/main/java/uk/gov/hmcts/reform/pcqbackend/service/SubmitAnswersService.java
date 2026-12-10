@@ -27,6 +27,7 @@ import uk.gov.hmcts.reform.pcqbackend.util.ConversionUtil;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -153,7 +154,6 @@ public class SubmitAnswersService extends BaseService {
     }
 
     @Transactional
-    @SuppressWarnings("PMD.ReplaceJavaUtilDate")
     public ResponseEntity<Object> processOptOut(@Nullable List<String> headers, PcqAnswerRequest answerRequest) {
         String pcqId = answerRequest.getPcqId();
         String coRelationId = "";
@@ -182,7 +182,7 @@ public class SubmitAnswersService extends BaseService {
 
             } else {
                 // Update the PCQ Record
-                java.sql.Timestamp completedDateNow = PcqUtils.getTimeFromString(answerRequest.getCompletedDate());
+                LocalDateTime completedDateNow = PcqUtils.getLocalDateTimeFromString(answerRequest.getCompletedDate());
                 int resultCount = protectedCharacteristicsRepository.updateCharacteristics(
                                                                     null,
                                                                     null,
