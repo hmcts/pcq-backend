@@ -139,7 +139,7 @@ class GetPcqRecordWithoutCaseIntegrationTest extends PcqIntegrationTest {
         String jsonStringRequest = jsonStringFromFile(JSON_FILE);
         PcqAnswerRequest answerRequest = jsonObjectFromString(jsonStringRequest);
         //Update the completed date to be in the past.
-        answerRequest.setCompletedDate(PcqUtils.convertTimeStampToString(PcqUtils.getDateTimeInPast(
+        answerRequest.setCompletedDate(PcqUtils.convertLocalDateTimeToString(PcqUtils.getLocalDateTimeInPast(
             DAYS_LIMIT + 1)));
         pcqBackEndClient.createPcqAnswer(answerRequest);
 
@@ -157,7 +157,7 @@ class GetPcqRecordWithoutCaseIntegrationTest extends PcqIntegrationTest {
         String jsonStringRequest = jsonStringFromFile(JSON_DCN_FILE);
         PcqAnswerRequest answerRequest = jsonObjectFromString(jsonStringRequest);
         //Update the completed date to be in the past.
-        answerRequest.setCompletedDate(PcqUtils.convertTimeStampToString(PcqUtils.getDateTimeInPast(
+        answerRequest.setCompletedDate(PcqUtils.convertLocalDateTimeToString(PcqUtils.getLocalDateTimeInPast(
             DAYS_LIMIT + 1)));
         pcqBackEndClient.createPcqAnswer(answerRequest);
 
@@ -175,7 +175,7 @@ class GetPcqRecordWithoutCaseIntegrationTest extends PcqIntegrationTest {
         String jsonStringRequest = jsonStringFromFile(JSON_FILE);
         PcqAnswerRequest answerRequest = jsonObjectFromString(jsonStringRequest);
         //Update the completed date to be in the past.
-        answerRequest.setCompletedDate(PcqUtils.convertTimeStampToString(PcqUtils.getDateTimeInPast(
+        answerRequest.setCompletedDate(PcqUtils.convertLocalDateTimeToString(PcqUtils.getLocalDateTimeInPast(
             DAYS_LIMIT)));
         pcqBackEndClient.createPcqAnswer(answerRequest);
 
@@ -193,7 +193,7 @@ class GetPcqRecordWithoutCaseIntegrationTest extends PcqIntegrationTest {
         String jsonStringRequest = jsonStringFromFile(JSON_DCN_FILE);
         PcqAnswerRequest answerRequest = jsonObjectFromString(jsonStringRequest);
         //Update the completed date to be in the past.
-        answerRequest.setCompletedDate(PcqUtils.convertTimeStampToString(PcqUtils.getDateTimeInPast(
+        answerRequest.setCompletedDate(PcqUtils.convertLocalDateTimeToString(PcqUtils.getLocalDateTimeInPast(
             DAYS_LIMIT)));
         pcqBackEndClient.createPcqAnswer(answerRequest);
 
@@ -211,7 +211,7 @@ class GetPcqRecordWithoutCaseIntegrationTest extends PcqIntegrationTest {
         String jsonStringRequest = jsonStringFromFile(JSON_FILE);
         PcqAnswerRequest answerRequest = jsonObjectFromString(jsonStringRequest);
         //Update the completed date to be in the past.
-        answerRequest.setCompletedDate(PcqUtils.convertTimeStampToString(PcqUtils.getDateTimeInPast(
+        answerRequest.setCompletedDate(PcqUtils.convertLocalDateTimeToString(PcqUtils.getLocalDateTimeInPast(
             DAYS_LIMIT - 1)));
         pcqBackEndClient.createPcqAnswer(answerRequest);
 
@@ -229,7 +229,7 @@ class GetPcqRecordWithoutCaseIntegrationTest extends PcqIntegrationTest {
         String jsonStringRequest = jsonStringFromFile(JSON_DCN_FILE);
         PcqAnswerRequest answerRequest = jsonObjectFromString(jsonStringRequest);
         //Update the completed date to be in the past.
-        answerRequest.setCompletedDate(PcqUtils.convertTimeStampToString(PcqUtils.getDateTimeInPast(
+        answerRequest.setCompletedDate(PcqUtils.convertLocalDateTimeToString(PcqUtils.getLocalDateTimeInPast(
             DAYS_LIMIT - 1)));
         pcqBackEndClient.createPcqAnswer(answerRequest);
 
