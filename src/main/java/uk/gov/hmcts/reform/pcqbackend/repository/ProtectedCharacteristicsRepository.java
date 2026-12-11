@@ -8,13 +8,12 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import uk.gov.hmcts.reform.pcqbackend.domain.ProtectedCharacteristics;
 
-import java.sql.Date;
-import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 @Repository()
-@SuppressWarnings("PMD.ReplaceJavaUtilDate")
 public interface ProtectedCharacteristicsRepository extends JpaRepository<ProtectedCharacteristics, String>,
     ProtectedCharacteristicsRepositoryCustom {
 
@@ -32,7 +31,7 @@ public interface ProtectedCharacteristicsRepository extends JpaRepository<Protec
         + "p.disabilityNone = ?29, p.pregnancy = ?30, p.completedDate = ?31, p.optOut = ?32, "
         + "p.lastUpdatedTimestamp = ?31 "
         + "WHERE p.pcqId = ?33 and p.completedDate < ?34")
-    int updateCharacteristics(Integer dobProvided, Date dateOfBirth, Integer mainLanguage, String otherLanguage,
+    int updateCharacteristics(Integer dobProvided, LocalDate dateOfBirth, Integer mainLanguage, String otherLanguage,
                               Integer englishLanguageLevel, Integer sex, Integer genderDifferent, String otherGender,
                               Integer sexuality, String otherSexuality, Integer marriage, Integer ethnicity,
                               String otherEthnicity, Integer religion, String otherReligion,
@@ -41,7 +40,8 @@ public interface ProtectedCharacteristicsRepository extends JpaRepository<Protec
                               Integer disabilityLearning, Integer disabilityMemory, Integer disabilityMentalHealth,
                               Integer disabilityStamina, Integer disabilitySocial, Integer disabilityOther,
                               String otherDisabilityDetails, Integer disabilityNone, Integer pregnancy,
-                              Timestamp completedDateNew, Boolean optOut, String pcqId, Timestamp completedDate);
+                              LocalDateTime completedDateNew, Boolean optOut, String pcqId,
+                              LocalDateTime completedDate);
 
     @Modifying(clearAutomatically = true)
     @Query("UPDATE protected_characteristics p "
@@ -67,8 +67,8 @@ public interface ProtectedCharacteristicsRepository extends JpaRepository<Protec
         + "WHERE pc.case_id IS NULL AND  pc.COMPLETED_DATE > :completedDate "
         + "AND  pc.COMPLETED_DATE < :lessThanDate",
         nativeQuery = true)
-    List<ProtectedCharacteristics> findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(Timestamp completedDate,
-                    Timestamp lessThanDate,String encryptionKey);
+    List<ProtectedCharacteristics> findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(LocalDateTime completedDate,
+                    LocalDateTime lessThanDate,String encryptionKey);
 
     @Modifying(clearAutomatically = true)
     @Query("DELETE FROM protected_characteristics p WHERE p.pcqId = ?1")
@@ -116,7 +116,7 @@ public interface ProtectedCharacteristicsRepository extends JpaRepository<Protec
         + "AND pc.last_updated_timestamp < :lastUpdatedTimestamp "
         + "ORDER BY pc.last_updated_timestamp ASC LIMIT :rateLimit", nativeQuery = true)
     List<String> findAllPcqIdsByCaseIdNotNullAndLastUpdatedTimestampBeforeWithLimit(
-        @Param("lastUpdatedTimestamp") Timestamp lastUpdatedTimestamp,
+        @Param("lastUpdatedTimestamp") LocalDateTime lastUpdatedTimestamp,
         @Param("rateLimit") int rateLimit
     );
 
@@ -124,7 +124,7 @@ public interface ProtectedCharacteristicsRepository extends JpaRepository<Protec
         + "AND pc.last_updated_timestamp < :lastUpdatedTimestamp "
         + "ORDER BY pc.last_updated_timestamp ASC LIMIT :rateLimit", nativeQuery = true)
     List<String> findAllPcqIdsByCaseIdNullAndLastUpdatedTimestampBeforeWithLimit(
-        @Param("lastUpdatedTimestamp") Timestamp lastUpdatedTimestamp,
+        @Param("lastUpdatedTimestamp") LocalDateTime lastUpdatedTimestamp,
         @Param("rateLimit") int rateLimit
     );
 

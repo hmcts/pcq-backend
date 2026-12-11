@@ -17,7 +17,7 @@ import uk.gov.hmcts.reform.pcqbackend.domain.ProtectedCharacteristics;
 import uk.gov.hmcts.reform.pcqbackend.exceptions.InvalidRequestException;
 import uk.gov.hmcts.reform.pcqbackend.repository.ProtectedCharacteristicsRepository;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -73,7 +73,7 @@ class ConsolidationServiceTest {
         when(environment.getProperty(NUMBER_OF_DAYS_PROPERTY_LESS_THAN)).thenReturn("0");
         List<ProtectedCharacteristics> targetList = generateTargetList(expectedSize);
         when(protectedCharacteristicsRepository.findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(
-            Timestamp.class), any(Timestamp.class),Mockito.eq(null))).thenReturn(targetList);
+            LocalDateTime.class), any(LocalDateTime.class), Mockito.eq(null))).thenReturn(targetList);
 
         List<ProtectedCharacteristics> protectedCharacteristicsList = consolidationService.getPcqsWithoutCase(
             getTestHeader());
@@ -85,7 +85,7 @@ class ConsolidationServiceTest {
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY);
         verify(protectedCharacteristicsRepository, times(1))
             .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(
-            any(Timestamp.class), any(Timestamp.class), Mockito.eq(null));
+            any(LocalDateTime.class), any(LocalDateTime.class), Mockito.eq(null));
     }
 
     @Test
@@ -93,7 +93,7 @@ class ConsolidationServiceTest {
         when(environment.getProperty(NUMBER_OF_DAYS_PROPERTY)).thenReturn("90");
         when(environment.getProperty(NUMBER_OF_DAYS_PROPERTY_LESS_THAN)).thenReturn("0");
         when(protectedCharacteristicsRepository.findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(
-            Timestamp.class),any(Timestamp.class), Mockito.eq(null))).thenReturn(null);
+            LocalDateTime.class),any(LocalDateTime.class), Mockito.eq(null))).thenReturn(null);
 
         List<ProtectedCharacteristics> protectedCharacteristicsList = consolidationService.getPcqsWithoutCase(
             getTestHeader());
@@ -106,7 +106,7 @@ class ConsolidationServiceTest {
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY);
         verify(protectedCharacteristicsRepository, times(1))
             .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(
-            any(Timestamp.class),any(Timestamp.class), Mockito.eq(null));
+            any(LocalDateTime.class),any(LocalDateTime.class), Mockito.eq(null));
     }
 
     @Test

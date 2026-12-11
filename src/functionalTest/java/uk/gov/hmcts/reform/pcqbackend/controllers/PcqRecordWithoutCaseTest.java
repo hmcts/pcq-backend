@@ -77,7 +77,7 @@ public class PcqRecordWithoutCaseTest extends PcqBaseFunctionalTest {
         String thirdUuid = generateUuid();
         answerRequest = jsonObjectFromString(jsonStringRequest);
         answerRequest.setPcqId(thirdUuid);
-        answerRequest.setCompletedDate(PcqUtils.convertTimeStampToString(PcqUtils.getDateTimeInPast(
+        answerRequest.setCompletedDate(PcqUtils.convertLocalDateTimeToString(PcqUtils.getLocalDateTimeInPast(
             Integer.parseInt(daysLimit) + 1L)));
 
         response = pcqBackEndServiceClient.createAnswersRecord(answerRequest);

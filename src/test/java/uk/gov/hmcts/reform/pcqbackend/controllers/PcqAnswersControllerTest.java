@@ -24,9 +24,8 @@ import uk.gov.hmcts.reform.pcqbackend.service.SubmitAnswersService;
 
 import java.io.IOException;
 import java.security.Security;
-import java.sql.Date;
-import java.sql.Timestamp;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.Month;
 import java.util.Optional;
 
@@ -48,8 +47,7 @@ import static uk.gov.hmcts.reform.pcq.commons.tests.utils.TestUtils.jsonStringFr
 @SuppressWarnings({
     "PMD.ExcessiveImports",
     "PMD.TooManyMethods",
-    "PMD.AvoidDuplicateLiterals",
-    "PMD.ReplaceJavaUtilDate"
+    "PMD.AvoidDuplicateLiterals"
 })
 class PcqAnswersControllerTest {
 
@@ -329,8 +327,8 @@ class PcqAnswersControllerTest {
         Optional<ProtectedCharacteristics> protectedCharacteristicsOptional = Optional.of(targetObject);
         int resultCount = 1;
         int dobProvided = 1;
-        Date testDob = Date.valueOf(LocalDate.of(1970, Month.JANUARY, 1));
-        Timestamp testTimeStamp = PcqUtils.getTimeFromString(TEST_TIME_STAMP);
+        LocalDate testDob = LocalDate.of(1970, Month.JANUARY, 1);
+        LocalDateTime testTimeStamp = PcqUtils.getLocalDateTimeFromString(TEST_TIME_STAMP);
 
         when(protectedCharacteristicsRepository.findByPcqId(pcqId,null))
             .thenReturn(protectedCharacteristicsOptional);
@@ -399,8 +397,8 @@ class PcqAnswersControllerTest {
         Optional<ProtectedCharacteristics> protectedCharacteristicsOptional = Optional.of(targetObject);
         int resultCount = 0;
         int dobProvided = 1;
-        Date testDob = Date.valueOf(LocalDate.of(1970, Month.JANUARY, 1));
-        Timestamp testTimeStamp = PcqUtils.getTimeFromString(TEST_TIME_STAMP);
+        LocalDate testDob = LocalDate.of(1970, Month.JANUARY, 1);
+        LocalDateTime testTimeStamp = PcqUtils.getLocalDateTimeFromString(TEST_TIME_STAMP);
 
         when(protectedCharacteristicsRepository.findByPcqId(pcqId,null))
             .thenReturn(protectedCharacteristicsOptional);
@@ -767,8 +765,8 @@ class PcqAnswersControllerTest {
         Optional<ProtectedCharacteristics> protectedCharacteristicsOptional = Optional.of(targetObject);
         int resultCount = 1;
         int dobProvided = 1;
-        Date testDob = Date.valueOf(LocalDate.of(1970, Month.JANUARY, 1));
-        Timestamp testTimeStamp = PcqUtils.getTimeFromString(TEST_TIME_STAMP);
+        LocalDate testDob = LocalDate.of(1970, Month.JANUARY, 1);
+        LocalDateTime testTimeStamp = PcqUtils.getLocalDateTimeFromString(TEST_TIME_STAMP);
 
         when(protectedCharacteristicsRepository.findByPcqId(pcqId,null))
             .thenReturn(protectedCharacteristicsOptional);

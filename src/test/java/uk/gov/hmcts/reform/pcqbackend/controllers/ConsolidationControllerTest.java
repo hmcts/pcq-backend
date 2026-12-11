@@ -20,7 +20,7 @@ import uk.gov.hmcts.reform.pcqbackend.repository.ProtectedCharacteristicsReposit
 import uk.gov.hmcts.reform.pcqbackend.security.ServiceAuthorizationAuthenticator;
 import uk.gov.hmcts.reform.pcqbackend.service.ConsolidationService;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -142,8 +142,8 @@ class ConsolidationControllerTest {
 
         List<ProtectedCharacteristics> targetList = generateTargetList(3);
         when(protectedCharacteristicsRepository.findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(
-            Timestamp.class),any(
-            Timestamp.class),Mockito.eq(null))).thenReturn(targetList);
+            LocalDateTime.class),any(
+            LocalDateTime.class),Mockito.eq(null))).thenReturn(targetList);
 
         ResponseEntity<PcqRecordWithoutCaseResponse> actual = assertDoesNotThrow(() ->
              consolidationController.getPcqRecordWithoutCase(mockHeaders, SERVICE_AUTH_HEADER));
@@ -164,8 +164,8 @@ class ConsolidationControllerTest {
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY);
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY_LESS_THAN);
         verify(protectedCharacteristicsRepository, times(1))
-            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(Timestamp.class),
-                    any(Timestamp.class),Mockito.eq(null));
+            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(LocalDateTime.class),
+                    any(LocalDateTime.class),Mockito.eq(null));
 
     }
 
@@ -185,8 +185,8 @@ class ConsolidationControllerTest {
 
         List<ProtectedCharacteristics> targetList = generateTargetList(1);
         when(protectedCharacteristicsRepository.findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(
-            Timestamp.class),any(
-            Timestamp.class),Mockito.eq(null))).thenReturn(targetList);
+            LocalDateTime.class),any(
+            LocalDateTime.class),Mockito.eq(null))).thenReturn(targetList);
 
         ResponseEntity<PcqRecordWithoutCaseResponse> actual = assertDoesNotThrow(() ->
             consolidationController.getPcqRecordWithoutCase(mockHeaders, SERVICE_AUTH_HEADER));
@@ -205,8 +205,8 @@ class ConsolidationControllerTest {
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY);
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY_LESS_THAN);
         verify(protectedCharacteristicsRepository, times(1))
-            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(Timestamp.class),
-                     any(Timestamp.class),Mockito.eq(null));
+            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(LocalDateTime.class),
+                     any(LocalDateTime.class),Mockito.eq(null));
 
     }
 
@@ -226,8 +226,8 @@ class ConsolidationControllerTest {
 
         List<ProtectedCharacteristics> targetList = generateTargetList(0);
         when(protectedCharacteristicsRepository.findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(
-            Timestamp.class),any(
-            Timestamp.class),Mockito.eq(null))).thenReturn(targetList);
+            LocalDateTime.class),any(
+            LocalDateTime.class),Mockito.eq(null))).thenReturn(targetList);
 
         ResponseEntity<PcqRecordWithoutCaseResponse> actual = assertDoesNotThrow(() ->
              consolidationController.getPcqRecordWithoutCase(mockHeaders, SERVICE_AUTH_HEADER));
@@ -247,8 +247,8 @@ class ConsolidationControllerTest {
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY);
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY_LESS_THAN);
         verify(protectedCharacteristicsRepository, times(1))
-            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(Timestamp.class),
-                   any(Timestamp.class),Mockito.eq(null));
+            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(LocalDateTime.class),
+                   any(LocalDateTime.class),Mockito.eq(null));
 
     }
 
@@ -267,8 +267,8 @@ class ConsolidationControllerTest {
         when(environment.getProperty(NUMBER_OF_DAYS_PROPERTY_LESS_THAN)).thenReturn(DAYS_LIMIT_LESS_THAN);
 
         when(protectedCharacteristicsRepository.findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(
-            Timestamp.class),any(
-            Timestamp.class),Mockito.eq(null))).thenThrow(NullPointerException.class);
+            LocalDateTime.class),any(
+            LocalDateTime.class),Mockito.eq(null))).thenThrow(NullPointerException.class);
 
         ResponseEntity<PcqRecordWithoutCaseResponse> actual = assertDoesNotThrow(() ->
             consolidationController.getPcqRecordWithoutCase(mockHeaders, SERVICE_AUTH_HEADER));
@@ -290,7 +290,7 @@ class ConsolidationControllerTest {
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY);
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY_LESS_THAN);
         verify(protectedCharacteristicsRepository, times(1))
-            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(Timestamp.class),any(Timestamp.class),
+            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(LocalDateTime.class),any(LocalDateTime.class),
                                                                       Mockito.eq(null));
 
     }
@@ -463,8 +463,8 @@ class ConsolidationControllerTest {
 
         List<ProtectedCharacteristics> targetList = generateTargetList(numberOfRecords);
         when(protectedCharacteristicsRepository.findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(
-            Timestamp.class),any(
-            Timestamp.class),Mockito.eq(null))).thenReturn(targetList);
+            LocalDateTime.class),any(
+            LocalDateTime.class),Mockito.eq(null))).thenReturn(targetList);
 
         ResponseEntity<PcqRecordWithoutCaseResponse> actual = assertDoesNotThrow(() ->
             consolidationController.getPcqRecordWithoutCase(mockHeaders, SERVICE_AUTH_HEADER));
@@ -484,7 +484,7 @@ class ConsolidationControllerTest {
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY_LESS_THAN);
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY);
         verify(protectedCharacteristicsRepository, times(1))
-            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(Timestamp.class),any(Timestamp.class),
+            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(LocalDateTime.class),any(LocalDateTime.class),
             Mockito.eq(null));
 
     }
@@ -504,8 +504,8 @@ class ConsolidationControllerTest {
         when(environment.getProperty(NUMBER_OF_DAYS_PROPERTY_LESS_THAN)).thenReturn(DAYS_LIMIT_LESS_THAN);
 
         when(protectedCharacteristicsRepository.findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(
-            Timestamp.class),any(
-            Timestamp.class),Mockito.eq(null))).thenThrow(NullPointerException.class);
+            LocalDateTime.class),any(
+            LocalDateTime.class),Mockito.eq(null))).thenThrow(NullPointerException.class);
 
         ResponseEntity<PcqRecordWithoutCaseResponse> actual = assertDoesNotThrow(() ->
             consolidationController.getPcqRecordWithoutCase(mockHeaders, SERVICE_AUTH_HEADER));
@@ -526,8 +526,8 @@ class ConsolidationControllerTest {
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY);
         verify(environment, times(1)).getProperty(NUMBER_OF_DAYS_PROPERTY_LESS_THAN);
         verify(protectedCharacteristicsRepository, times(1))
-            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(Timestamp.class),
-                     any(Timestamp.class),Mockito.eq(null));
+            .findByCaseIdIsNullAndCompletedDateGreaterThanAndLessThan(any(LocalDateTime.class),
+                     any(LocalDateTime.class),Mockito.eq(null));
     }
 
     private HttpHeaders getMockHeader() {

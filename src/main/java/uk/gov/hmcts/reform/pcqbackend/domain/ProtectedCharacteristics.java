@@ -10,15 +10,15 @@ import lombok.Setter;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.sql.Date;
-import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 
 @Entity(name = "protected_characteristics")
 @NoArgsConstructor
 @Getter
 @Setter
-@SuppressWarnings({"PMD.TooManyFields", "PMD.ReplaceJavaUtilDate"})
+@SuppressWarnings({"PMD.TooManyFields"})
 public class ProtectedCharacteristics implements Serializable {
 
     @Serial
@@ -44,7 +44,7 @@ public class ProtectedCharacteristics implements Serializable {
     private Integer channel;
 
     @Column(name = "COMPLETED_DATE")
-    private Timestamp completedDate;
+    private LocalDateTime completedDate;
 
     @Column(name = "SERVICE_ID")
     private String serviceId;
@@ -59,7 +59,7 @@ public class ProtectedCharacteristics implements Serializable {
     private Integer dobProvided;
 
     @Column(name = "DOB")
-    private Date dateOfBirth;
+    private LocalDate dateOfBirth;
 
     @Column(name = "LANGUAGE_MAIN")
     private Integer mainLanguage;
@@ -149,6 +149,6 @@ public class ProtectedCharacteristics implements Serializable {
     private Boolean optOut;
 
     @Column(name = "LAST_UPDATED_TIMESTAMP")
-    private Timestamp lastUpdatedTimestamp;
+    private LocalDateTime lastUpdatedTimestamp;
 
 }
