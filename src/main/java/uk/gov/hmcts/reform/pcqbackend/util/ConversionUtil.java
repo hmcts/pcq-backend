@@ -14,10 +14,10 @@ import uk.gov.hmcts.reform.pcqbackend.exceptions.InvalidRequestException;
 import java.util.ArrayList;
 import java.util.List;
 
-import static uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils.convertDateToString;
-import static uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils.convertTimeStampToString;
-import static uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils.getDateFromString;
-import static uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils.getTimeFromString;
+import static uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils.convertLocalDateTimeToString;
+import static uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils.convertLocalDateToString;
+import static uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils.getLocalDateFromString;
+import static uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils.getLocalDateTimeFromString;
 
 @Slf4j
 public final class ConversionUtil {
@@ -36,7 +36,7 @@ public final class ConversionUtil {
         answerResponse.setPartyId(protectedCharacteristics.getPartyId());
         answerResponse.setChannel(protectedCharacteristics.getChannel());
         if (protectedCharacteristics.getCompletedDate() != null) {
-            answerResponse.setCompletedDate(convertTimeStampToString(protectedCharacteristics.getCompletedDate()));
+            answerResponse.setCompletedDate(convertLocalDateTimeToString(protectedCharacteristics.getCompletedDate()));
         }
         answerResponse.setServiceId(protectedCharacteristics.getServiceId());
         answerResponse.setActor(protectedCharacteristics.getActor());
@@ -46,7 +46,7 @@ public final class ConversionUtil {
 
         pcqAnswers.setDobProvided(protectedCharacteristics.getDobProvided());
         if (protectedCharacteristics.getDateOfBirth() != null) {
-            pcqAnswers.setDob(convertDateToString(protectedCharacteristics.getDateOfBirth()));
+            pcqAnswers.setDob(convertLocalDateToString(protectedCharacteristics.getDateOfBirth()));
         }
         pcqAnswers.setLanguageMain(protectedCharacteristics.getMainLanguage());
         pcqAnswers.setLanguageOther(protectedCharacteristics.getOtherLanguage());
@@ -99,7 +99,7 @@ public final class ConversionUtil {
         protectedCharacteristics.setActor(pcqAnswerRequest.getActor());
         protectedCharacteristics.setCaseId(pcqAnswerRequest.getCaseId());
         protectedCharacteristics.setChannel(pcqAnswerRequest.getChannel());
-        protectedCharacteristics.setCompletedDate(getTimeFromString(pcqAnswerRequest.getCompletedDate()));
+        protectedCharacteristics.setCompletedDate(getLocalDateTimeFromString(pcqAnswerRequest.getCompletedDate()));
         protectedCharacteristics.setLastUpdatedTimestamp(protectedCharacteristics.getCompletedDate());
         protectedCharacteristics.setPartyId(pcqAnswerRequest.getPartyId());
         protectedCharacteristics.setServiceId(pcqAnswerRequest.getServiceId());
@@ -110,7 +110,7 @@ public final class ConversionUtil {
         if (pcqAnswers != null) {
             protectedCharacteristics.setDobProvided(pcqAnswers.getDobProvided());
             if (pcqAnswers.getDob() != null) {
-                protectedCharacteristics.setDateOfBirth(getDateFromString(pcqAnswers.getDob()));
+                protectedCharacteristics.setDateOfBirth(getLocalDateFromString(pcqAnswers.getDob()));
             }
             protectedCharacteristics.setMainLanguage(pcqAnswers.getLanguageMain());
             protectedCharacteristics.setOtherLanguage(pcqAnswers.getLanguageOther());

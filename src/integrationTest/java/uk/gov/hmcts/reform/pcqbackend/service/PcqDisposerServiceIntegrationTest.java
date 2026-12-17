@@ -13,9 +13,7 @@ import uk.gov.hmcts.reform.pcqbackend.domain.ProtectedCharacteristics;
 import uk.gov.hmcts.reform.pcqbackend.repository.ProtectedCharacteristicsRepository;
 import uk.gov.hmcts.reform.pcqbackend.util.PcqIntegrationTest;
 
-import java.sql.Timestamp;
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -37,9 +35,9 @@ class PcqDisposerServiceIntegrationTest extends PcqIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        insertPcq(Instant.now(), CASE_ID);
-        insertPcq(Instant.now().minus(KEEP_NO_CASE * 3L, ChronoUnit.DAYS), CASE_ID);
-        insertPcq(Instant.now().minus(KEEP_NO_CASE * 3L, ChronoUnit.DAYS), null);
+        insertPcq(LocalDateTime.now(), CASE_ID);
+        insertPcq(LocalDateTime.now().minusDays(KEEP_NO_CASE * 3L), CASE_ID);
+        insertPcq(LocalDateTime.now().minusDays(KEEP_NO_CASE * 3L), null);
     }
 
     @Test
@@ -82,7 +80,7 @@ class PcqDisposerServiceIntegrationTest extends PcqIntegrationTest {
             .contains(expected);
     }
 
-    private ProtectedCharacteristics insertPcq(Instant timestamp, String caseId) {
+    private ProtectedCharacteristics insertPcq(LocalDateTime timestamp, String caseId) {
         ProtectedCharacteristics pcq = new ProtectedCharacteristics();
         String uuid = UUID.randomUUID().toString();
         pcq.setPcqId(uuid);
@@ -91,8 +89,8 @@ class PcqDisposerServiceIntegrationTest extends PcqIntegrationTest {
         pcq.setServiceId("TEST-SERVICE");
         pcq.setActor("APPLICANT");
         pcq.setVersionNumber(1);
-        pcq.setCompletedDate(Timestamp.from(timestamp));
-        pcq.setLastUpdatedTimestamp(Timestamp.from(timestamp));
+        pcq.setCompletedDate(timestamp);
+        pcq.setLastUpdatedTimestamp(timestamp);
         pcqRepository.saveAndFlush(pcq);
         return pcq;
     }

@@ -1,6 +1,5 @@
 package uk.gov.hmcts.reform.pcqbackend.util;
 
-import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,8 +13,7 @@ import uk.gov.hmcts.reform.pcqbackend.domain.ProtectedCharacteristics;
 import uk.gov.hmcts.reform.pcqbackend.repository.ProtectedCharacteristicsRepository;
 
 import java.io.IOException;
-import java.sql.Timestamp;
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Optional;
 
@@ -23,8 +21,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 @Configuration
-@Slf4j
-@SuppressWarnings({"PMD.ReplaceJavaUtilDate"})
 public abstract class PcqIntegrationTest extends SpringBootIntegrationTest {
 
     public static final String CO_RELATION_ID_FOR_TEST = "INTEG-TEST-PCQ";
@@ -83,7 +79,7 @@ public abstract class PcqIntegrationTest extends SpringBootIntegrationTest {
                      "DobProvided not matching");
         if (protectedCharacteristics.getDateOfBirth() != null) {
             assertEquals(
-                PcqUtils.convertDateToString(protectedCharacteristics.getDateOfBirth()),
+                PcqUtils.convertLocalDateToString(protectedCharacteristics.getDateOfBirth()),
                 pcqAnswers.getDob(),
                 "Dob not matching"
             );
@@ -164,10 +160,10 @@ public abstract class PcqIntegrationTest extends SpringBootIntegrationTest {
     }
 
     protected String updateCompletedDate(String completedDateStr) {
-        Timestamp completedTime = PcqUtils.getTimeFromString(completedDateStr);
-        Date currentDate = new Date();
-        completedTime.setTime(currentDate.getTime());
-        return PcqUtils.convertTimeStampToString(completedTime);
+        PcqUtils.getLocalDateFromString(completedDateStr);//Just for validation
+        //Set current time in completed Date
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        return PcqUtils.convertLocalDateTimeToString(currentDateTime);
     }
 
     @SuppressWarnings("unchecked")

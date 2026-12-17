@@ -18,15 +18,16 @@ import uk.gov.hmcts.reform.pcqbackend.domain.ProtectedCharacteristics;
 import uk.gov.hmcts.reform.pcqbackend.util.PcqIntegrationTest;
 
 import java.io.IOException;
-import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.Map;
 import java.util.Optional;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathMatching;
-import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.within;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -104,7 +105,7 @@ class AddCaseForPcqIntegrationTest extends PcqIntegrationTest {
             protectedCharacteristicsRepository.findByPcqId(answerRequest.getPcqId(), getEncryptionKey());
         assertThat(protectedCharacteristicsOptional.get().getLastUpdatedTimestamp())
             .withFailMessage("Last updated timestamp should be now, but it is not close enough")
-            .isCloseTo(Instant.now(), SECONDS.toMillis(2));
+            .isCloseTo(LocalDateTime.now(), within(2, ChronoUnit.SECONDS));
 
         assertEquals(TEST_CASE_ID, protectedCharacteristicsOptional.get().getCaseId(), ASSERT_MESSAGE_CASE_ID);
     }
@@ -182,7 +183,7 @@ class AddCaseForPcqIntegrationTest extends PcqIntegrationTest {
 
         assertThat(pcq.getLastUpdatedTimestamp())
             .withFailMessage("Last updated timestamp should be now, but it is not close enough")
-            .isCloseTo(Instant.now(), SECONDS.toMillis(2));
+            .isCloseTo(LocalDateTime.now(), within(2, ChronoUnit.SECONDS));
     }
 
     void checkLogsForKeywords(CapturedOutput capture) {

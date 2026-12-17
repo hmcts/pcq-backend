@@ -3,7 +3,6 @@ package uk.gov.hmcts.reform.pcqbackend.controllers;
 import io.restassured.RestAssured;
 import io.restassured.parsing.Parser;
 import io.restassured.specification.RequestSpecification;
-import lombok.extern.slf4j.Slf4j;
 import net.serenitybdd.annotations.WithTag;
 import net.serenitybdd.annotations.WithTags;
 import net.serenitybdd.junit.spring.integration.SpringIntegrationSerenityRunner;
@@ -19,9 +18,8 @@ import uk.gov.hmcts.reform.pcq.commons.model.PcqAnswers;
 import uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils;
 import uk.gov.hmcts.reform.pcqbackend.client.PcqBackEndServiceClient;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,8 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @WithTags({@WithTag("testType:Functional")})
 @ComponentScan("uk.gov.hmcts.reform.pcqbackend")
 @TestPropertySource("classpath:application-functional.yaml")
-@Slf4j
-@SuppressWarnings({"PMD.AbstractClassWithoutAbstractMethod", "PMD.ReplaceJavaUtilDate"})
+@SuppressWarnings({"PMD.AbstractClassWithoutAbstractMethod"})
 public abstract class PcqBaseFunctionalTest {
 
     @Value("${targetInstance}")
@@ -181,10 +178,10 @@ public abstract class PcqBaseFunctionalTest {
     }
 
     protected String updateCompletedDate(String completedDateStr) {
-        Timestamp completedTime = PcqUtils.getTimeFromString(completedDateStr);
-        Date currentDate = new Date();
-        completedTime.setTime(currentDate.getTime());
-        return PcqUtils.convertTimeStampToString(completedTime);
+        PcqUtils.getLocalDateFromString(completedDateStr); //just for validation
+        //Set current time in completed Date
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        return PcqUtils.convertLocalDateTimeToString(currentDateTime);
     }
 
     @SuppressWarnings({"unchecked"})

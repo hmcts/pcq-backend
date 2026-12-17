@@ -10,13 +10,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 import uk.gov.hmcts.reform.pcqbackend.repository.ProtectedCharacteristicsRepository;
 
-import java.sql.Timestamp;
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
-import static java.util.concurrent.TimeUnit.HOURS;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.within;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
@@ -27,7 +26,6 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-@SuppressWarnings("PMD.ReplaceJavaUtilDate")
 class PcqDisposerServiceTest {
 
     @Mock
@@ -45,16 +43,16 @@ class PcqDisposerServiceTest {
     void disposePcqInDryRunModeShouldNotCallDelete() {
         ReflectionTestUtils.setField(pcqDisposerService, "dryRun", true);
         when(pcqRepository.findAllPcqIdsByCaseIdNullAndLastUpdatedTimestampBeforeWithLimit(
-            any(Timestamp.class), any(Integer.class))).thenReturn(List.of());
+            any(LocalDateTime.class), any(Integer.class))).thenReturn(List.of());
 
         pcqDisposerService.disposePcq();
 
         verify(pcqRepository, times(1))
             .findAllPcqIdsByCaseIdNotNullAndLastUpdatedTimestampBeforeWithLimit(
-                any(Timestamp.class), any(Integer.class));
+                any(LocalDateTime.class), any(Integer.class));
         verify(pcqRepository, times(1))
             .findAllPcqIdsByCaseIdNullAndLastUpdatedTimestampBeforeWithLimit(
-                any(Timestamp.class), any(Integer.class));
+                any(LocalDateTime.class), any(Integer.class));
         verifyNoMoreInteractions(pcqRepository);
     }
 
@@ -69,14 +67,14 @@ class PcqDisposerServiceTest {
         List<String> pcqIdsNoCase = List.of("pcqId3", "pcqId4");
 
         when(pcqRepository.findAllPcqIdsByCaseIdNotNullAndLastUpdatedTimestampBeforeWithLimit(
-            any(Timestamp.class), any(Integer.class))).thenReturn(pcqIdsWithCase);
+            any(LocalDateTime.class), any(Integer.class))).thenReturn(pcqIdsWithCase);
 
         when(pcqRepository.findAllPcqIdsByCaseIdNullAndLastUpdatedTimestampBeforeWithLimit(
-            any(Timestamp.class), any(Integer.class))).thenReturn(pcqIdsNoCase);
+            any(LocalDateTime.class), any(Integer.class))).thenReturn(pcqIdsNoCase);
 
         pcqDisposerService.disposePcq();
 
-        ArgumentCaptor<Timestamp> timestampCaptor = ArgumentCaptor.forClass(Timestamp.class);
+        ArgumentCaptor<LocalDateTime> timestampCaptor = ArgumentCaptor.forClass(LocalDateTime.class);
 
         verify(pcqRepository, times(1))
             .findAllPcqIdsByCaseIdNotNullAndLastUpdatedTimestampBeforeWithLimit(
@@ -89,16 +87,15 @@ class PcqDisposerServiceTest {
 
         verifyNoMoreInteractions(pcqRepository);
 
-        List<Timestamp> timestamps = timestampCaptor.getAllValues();
+        List<LocalDateTime> timestamps = timestampCaptor.getAllValues();
 
-        Timestamp weekAgo = Timestamp.from(Instant.now().minus(7, ChronoUnit.DAYS));
-        Timestamp twoWeeksAgo = Timestamp.from(Instant.now().minus(14, ChronoUnit.DAYS));
+        LocalDateTime weekAgo = LocalDateTime.now().minusDays(7);
+        LocalDateTime twoWeeksAgo = LocalDateTime.now().minusDays(14);
 
         // somewhere time gets converted into UTC, and it mismatches by an hour + some millis
         // in our case one hour doesn't matter as we need to delete based on days
-        long delta = HOURS.toMillis(1) + 1000;
-        assertThat(timestamps.get(0)).isCloseTo(weekAgo, delta);
-        assertThat(timestamps.get(1)).isCloseTo(twoWeeksAgo, delta);
+        assertThat(timestamps.get(0)).isCloseTo(weekAgo, within(1, ChronoUnit.HOURS));
+        assertThat(timestamps.get(1)).isCloseTo(twoWeeksAgo, within(1, ChronoUnit.HOURS));
     }
 
     @Test
@@ -108,19 +105,19 @@ class PcqDisposerServiceTest {
         List<String> pcqIdsWithCase = List.of("pcqId1", "pcqId2");
         List<String> pcqIdsNoCase = List.of("pcqId3", "pcqId4");
         when(pcqRepository.findAllPcqIdsByCaseIdNotNullAndLastUpdatedTimestampBeforeWithLimit(
-            any(Timestamp.class), any(Integer.class))).thenReturn(pcqIdsWithCase);
+            any(LocalDateTime.class), any(Integer.class))).thenReturn(pcqIdsWithCase);
 
         when(pcqRepository.findAllPcqIdsByCaseIdNullAndLastUpdatedTimestampBeforeWithLimit(
-            any(Timestamp.class), any(Integer.class))).thenReturn(pcqIdsNoCase);
+            any(LocalDateTime.class), any(Integer.class))).thenReturn(pcqIdsNoCase);
 
         pcqDisposerService.disposePcq();
 
         verify(pcqRepository, times(1))
             .findAllPcqIdsByCaseIdNotNullAndLastUpdatedTimestampBeforeWithLimit(
-                any(Timestamp.class), any(Integer.class));
+                any(LocalDateTime.class), any(Integer.class));
         verify(pcqRepository, times(1))
             .findAllPcqIdsByCaseIdNullAndLastUpdatedTimestampBeforeWithLimit(
-                any(Timestamp.class), any(Integer.class));
+                any(LocalDateTime.class), any(Integer.class));
 
         verify(pcqRepository, times(1)).deleteByPcqIds(anyList());
 
@@ -132,9 +129,9 @@ class PcqDisposerServiceTest {
         List<String> pcqIds = List.of("pcqId1", "pcqId2");
         List<String> pcqId2s = List.of("pcqId3", "pcqId4");
         when(pcqRepository.findAllPcqIdsByCaseIdNotNullAndLastUpdatedTimestampBeforeWithLimit(
-            any(Timestamp.class), any(Integer.class))).thenReturn(pcqIds);
+            any(LocalDateTime.class), any(Integer.class))).thenReturn(pcqIds);
         when(pcqRepository.findAllPcqIdsByCaseIdNullAndLastUpdatedTimestampBeforeWithLimit(
-            any(Timestamp.class), any(Integer.class))).thenReturn(pcqId2s);
+            any(LocalDateTime.class), any(Integer.class))).thenReturn(pcqId2s);
 
         doThrow(new RuntimeException("Database error"))
             .when(pcqRepository).deleteByPcqIds(anyList());

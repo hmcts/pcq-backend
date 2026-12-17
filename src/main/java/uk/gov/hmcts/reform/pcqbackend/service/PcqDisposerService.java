@@ -9,14 +9,13 @@ import uk.gov.hmcts.reform.pcq.commons.utils.PcqUtils;
 import uk.gov.hmcts.reform.pcqbackend.exceptions.DeleteException;
 import uk.gov.hmcts.reform.pcqbackend.repository.ProtectedCharacteristicsRepository;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
-@SuppressWarnings("PMD.ReplaceJavaUtilDate")
 public class PcqDisposerService {
 
     @Value("${disposer.dry-run:true}")
@@ -36,8 +35,8 @@ public class PcqDisposerService {
     public void disposePcq() {
         log.info("Starting PCQ disposer, dry run: {}", dryRun);
 
-        Timestamp caseCutoffTimestamp = PcqUtils.getDateTimeInPast(keepWithCase);
-        Timestamp noCaseCutoffTimestamp = PcqUtils.getDateTimeInPast(keepNoCase);
+        LocalDateTime caseCutoffTimestamp = PcqUtils.getLocalDateTimeInPast(keepWithCase);
+        LocalDateTime noCaseCutoffTimestamp = PcqUtils.getLocalDateTimeInPast(keepNoCase);
 
         log.info("Disposing PCQs with last updated timestamp before {} where case id is present", caseCutoffTimestamp);
         log.info(
